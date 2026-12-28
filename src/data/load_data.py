@@ -4,7 +4,7 @@ class Loader:
     def __init__(self, file_path):
         self.file_path = file_path
 
-    def load_data(self,cols,separator,encoding='utf-8'):
+    def load_data(self,cols,separator="\t",encoding='utf-8'):
         try:
             data = pd.read_csv(self.file_path,sep=separator, names=cols,header = None,encoding=encoding)
             return data
