@@ -9,12 +9,8 @@ from src.data.load_data import Loader
 class PopularityRecommender:
     def __init__(self,top_k=10):
         self.top_k = top_k
-        
 
-    def load_data(self, columns,file_path, sep="\t", encoding="utf-8"):
-        loader = Loader(file_path)
-        self.data = loader.load_data(columns, sep, encoding)
-        return self.data
+
 
 #movie file columns    
 movie_columns = [
@@ -46,18 +42,22 @@ movie_columns = [
 
 
 
-recommender = PopularityRecommender()
+load_rating_data=Loader(r"D:\intelligent-recommendation-engine\data\raw\ml-100k\u.data")
 
 #u.data file 
-main_data = recommender.load_data(
-    ["user_id", "movie_id", "rating", "timestamp"],
-    file_path=r"D:\intelligent-recommendation-engine\data\raw\ml-100k\u.data"
+main_data = load_rating_data.load_data(
+    ["user_id", "movie_id", "rating", "timestamp"]
 )
 
-print(main_data)
+
+
 #u.item
+load_movie_data=Loader(r"D:\intelligent-recommendation-engine\data\raw\ml-100k\u.item")
 
-movie_data=recommender.load_data(movie_columns,sep="|",encoding="latin-1",
-                                 file_path=r"D:\intelligent-recommendation-engine\data\raw\ml-100k\u.item")
+movie_data=load_movie_data.load_data(movie_columns,separator="|",encoding="latin-1")
 
-print(movie_data)
+print(main_data.shape)
+print(movie_data.shape)
+
+print(main_data.head())
+print(movie_data.head())
