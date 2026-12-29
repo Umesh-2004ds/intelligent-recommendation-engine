@@ -9,6 +9,9 @@ import pandas as pd
 
 class PopularityRecommender:
     def __init__(self, rating_path, movie_path, top_k=10):
+        if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0:
+            raise ValueError("top_k must be a positive integer.")
+    
         self.top_k = top_k
         self.rating_data, self.movie_data = self.load_data(rating_path, movie_path)
 
@@ -55,12 +58,17 @@ class PopularityRecommender:
     def recommend(self):
         movie_stats = self.cal_movie_stats(self.rating_data)
         sorted_popular_movie = self.cal_weighted_rating(self.rating_data, movie_stats)
+
         self.sorted_popular_movie =pd.merge(
                                             sorted_popular_movie,self.movie_data[["movie_id","title"]],
 
                                             on ="movie_id",
 
                                             how="left"
+        )
+        
+        self.sorted_popular_movie["title"] = (
+        self.sorted_popular_movie["title"].fillna("Unknown Movie")
         )
         return self.sorted_popular_movie.head(self.top_k)
 
